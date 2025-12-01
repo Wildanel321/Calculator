@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Super Lengkap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(to right, #2c3e50, #4ca1af);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .calculator-wrapper {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .calculator-wrapper {
+                flex-direction: row;
+            }
+        }
+
+        .calculator {
+            flex: 1;
+            padding: 15px;
+        }
+
+        .display {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: right;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .previous-operand {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            min-height: 28px;
+            word-break: break-all;
+        }
+
+        .current-operand {
+            font-size: 2rem;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 15px 10px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .function-btn {
+            background-color: #ff9500;
+            color: white;
+        }
+
+        .function-btn:hover {
+            background-color: #e08500;
+        }
+
+        .operator-btn {
+            background-color: #4a4a4a;
+            color: white;
+        }
+
+        .operator-btn:hover {
+            background-color: #3a3a3a;
+        }
+
+        .number-btn {
+            background-color: #ffffff;
+        }
+
+        .equals-btn {
+            background-color: #34c759;
+            color: white;
+        }
+
+        .equals-btn:hover {
+            background-color: #30b451;
+        }
+
+        .clear-btn {
+            background-color: #ff3b30;
+            color: white;
+        }
+
+        .clear-btn:hover {
+            background-color: #e0352b;
+        }
+
+        .memory-btn {
+            background-color: #5ac8fa;
+            color: white;
+        }
+
+        .memory-btn:hover {
+            background-color: #4ab4e6;
+        }
+
+        .history {
+            flex: 1;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 768px) {
+            .history {
+                margin-top: 0;
+                margin-left: 20px;
+            }
+        }
+
+        .history h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 2px solid #4ca1af;
+            padding-bottom: 8px;
+        }
+
+        .history-list {
+            list-style-type: none;
+        }
+
+        .history-item {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .history-item:hover {
+            background-color: #e9ecef;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .empty-history {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: white;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .buttons-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            button {
+                padding: 12px 8px;
+                font-size: 1rem;
+            }
+            
+            .display {
+                padding: 15px;
+                min-height: 80px;
+            }
+            
+            .current-operand {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .buttons-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            button {
+                padding: 10px 6px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kalkulator Super Lengkap</h1>
+            <p class="description">Kalkulator ilmiah dengan berbagai fungsi dan riwayat perhitungan</p>
+        </header>
+        
+        <div class="calculator-wrapper">
+            <div class="calculator">
+                <div class="display">
+                    <div class="previous-operand"></div>
+                    <div class="current-operand">0</div>
+                </div>
+                
+                <div class="buttons-grid">
+                    <!-- Baris 1 -->
+                    <button class="memory-btn" data-action="mc">MC</button>
+                    <button class="memory-btn" data-action="mr">MR</button>
+                    <button class="memory-btn" data-action="m-plus">M+</button>
+                    <button class="memory-btn" data-action="m-minus">M-</button>
+                    <button class="memory-btn" data-action="ms">MS</button>
+                    
+                    <!-- Baris 2 -->
+                    <button class="function-btn" data-action="sin">sin</button>
+                    <button class="function-btn" data-action="cos">cos</button>
+                    <button class="function-btn" data-action="tan">tan</button>
+                    <button class="function-btn" data-action="log">log</button>
+                    <button class="function-btn" data-action="ln">ln</button>
+                    
+                    <!-- Baris 3 -->
+                    <button class="function-btn" data-action="sqrt">√</button>
+                    <button class="function-btn" data-action="power">x²</button>
+                    <button class="function-btn" data-action="power-y">x^y</button>
+                    <button class="function-btn" data-action="factorial">x!</button>
+                    <button class="function-btn" data-action="pi">π</button>
+                    
+                    <!-- Baris 4 -->
+                    <button class="clear-btn" data-action="clear">C</button>
+                    <button class="clear-btn" data-action="clear-entry">CE</button>
+                    <button class="operator-btn" data-action="backspace">⌫</button>
+                    <button class="operator-btn" data-action="divide">÷</button>
+                    <button class="operator-btn" data-action="multiply">×</button>
+                    
+                    <!-- Baris 5 -->
+                    <button class="number-btn" data-number="7">7</button>
+                    <button class="number-btn" data-number="8">8</button>
+                    <button class="number-btn" data-number="9">9</button>
+                    <button class="operator-btn" data-action="subtract">-</button>
+                    <button class="function-btn" data-action="percent">%</button>
+                    
+                    <!-- Baris 6 -->
+                    <button class="number-btn" data-number="4">4</button>
+                    <button class="number-btn" data-number="5">5</button>
+                    <button class="number-btn" data-number="6">6</button>
+                    <button class="operator-btn" data-action="add">+</button>
+                    <button class="function-btn" data-action="reciprocal">1/x</button>
+                    
+                    <!-- Baris 7 -->
+                    <button class="number-btn" data-number="1">1</button>
+                    <button class="number-btn" data-number="2">2</button>
+                    <button class="number-btn" data-number="3">3</button>
+                    <button class="equals-btn" data-action="equals" style="grid-row: span 2">=</button>
+                    <button class="function-btn" data-action="e">e</button>
+                    
+                    <!-- Baris 8 -->
+                    <button class="number-btn" data-number="0" style="grid-column: span 2">0</button>
+                    <button class="number-btn" data-action="decimal">.</button>
+                    <button class="function-btn" data-action="negate">±</button>
+                </div>
+            </div>
+            
+            <div class="history">
+                <h2>Riwayat Perhitungan</h2>
+                <ul class="history-list">
+                    <li class="empty-history">Belum ada riwayat perhitungan</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Kalkulator Super Lengkap &copy; 2023 | Responsif di Semua Perangkat</p>
+    </footer>
+
+    <script>
+        class Calculator {
+            constructor() {
+                this.previousOperandElement = document.querySelector('.previous-operand');
+                this.currentOperandElement = document.querySelector('.current-operand');
+                this.historyList = document.querySelector('.history-list');
+                this.clear();
+                this.memory = 0;
+                this.setupEventListeners();
+            }
+
+            clear() {
+                this.currentOperand = '0';
+                this.previousOperand = '';
+                this.operation = undefined;
+                this.waitingForNewOperand = false;
+                this.updateDisplay();
+            }
+
+            clearEntry() {
+                this.currentOperand = '0';
+                this.updateDisplay();
+            }
+
+            delete() {
+                if (this.currentOperand.length === 1) {
+                    this.currentOperand = '0';
+                } else {
+                    this.currentOperand = this.currentOperand.slice(0, -1);
+                }
+                this.updateDisplay();
+            }
+
+            appendNumber(number) {
+                if (this.waitingForNewOperand) {
+                    this.currentOperand = number;
+                    this.waitingForNewOperand = false;
+                } else {
+                    this.currentOperand = this.currentOperand === '0' ? number : this.currentOperand + number;
+                }
+                this.updateDisplay();
+            }
+
+            chooseOperation(operation) {
+                if (this.currentOperand === '') return;
+                
+                if (this.previousOperand !== '') {
+                    this.compute();
+                }
+                
+                this.operation = operation;
+                this.previousOperand = this.currentOperand;
+                this.waitingForNewOperand = true;
+                this.updateDisplay();
+            }
+
+            compute() {
+                let computation;
+                const prev = parseFloat(this.previousOperand);
+                const current = parseFloat(this.currentOperand);
+                
+                if (isNaN(prev) || isNaN(current)) return;
+                
+                switch (this.operation) {
+                    case 'add':
+                        computation = prev + current;
+                        break;
+                    case 'subtract':
+                        computation = prev - current;
+                        break;
+                    case 'multiply':
+                        computation = prev * current;
+                        break;
+                    case 'divide':
+                        if (current === 0) {
+                            alert('Tidak bisa membagi dengan nol!');
+                            return;
+                        }
+                        computation = prev / current;
+                        break;
+                    case 'power-y':
+                        computation = Math.pow(prev, current);
+                        break;
+                    default:
+                        return;
+                }
+                
+                this.addToHistory(`${this.previousOperand} ${this.getOperationSymbol()} ${this.currentOperand} = ${computation}`);
+                this.currentOperand = computation.toString();
+                this.operation = undefined;
+                this.previousOperand = '';
+                this.waitingForNewOperand = true;
+                this.updateDisplay();
+            }
+
+            getOperationSymbol() {
+                switch (this.operation) {
+                    case 'add': return '+';
+                    case 'subtract': return '-';
+                    case 'multiply': return '×';
+                    case 'divide': return '÷';
+                    case 'power-y': return '^';
+                    default: return '';
+                }
+            }
+
+            addToHistory(calculation) {
+                const historyItem = document.createElement('li');
+                historyItem.className = 'history-item';
+                historyItem.textContent = calculation;
+                
+                // Hapus pesan "Belum ada riwayat" jika ada
+                const emptyHistory = this.historyList.querySelector('.empty-history');
+                if (emptyHistory) {
+                    emptyHistory.remove();
+                }
+                
+                this.historyList.prepend(historyItem);
+                
+                // Batasi riwayat hingga 10 item
+                if (this.historyList.children.length > 10) {
+                    this.historyList.removeChild(this.historyList.lastChild);
+                }
+                
+                // Tambahkan event listener untuk menggunakan kembali perhitungan
+                historyItem.addEventListener('click', () => {
+                    const parts = calculation.split(' = ');
+                    if (parts.length === 2) {
+                        this.currentOperand = parts[1];
+                        this.updateDisplay();
+                    }
+                });
+            }
+
+            updateDisplay() {
+                this.currentOperandElement.textContent = this.currentOperand;
+                
+                if (this.operation != null) {
+                    this.previousOperandElement.textContent = 
+                        `${this.previousOperand} ${this.getOperationSymbol()}`;
+                } else {
+                    this.previousOperandElement.textContent = this.previousOperand;
+                }
+            }
+
+            // Fungsi-fungsi kalkulator ilmiah
+            calculateFunction(func) {
+                const current = parseFloat(this.currentOperand);
+                if (isNaN(current)) return;
+                
+                let result;
+                let displayFunc = '';
+                
+                switch (func) {
+                    case 'sin':
+                        result = Math.sin(current * Math.PI / 180); // Konversi ke radian
+                        displayFunc = `sin(${current}°)`;
+                        break;
+                    case 'cos':
+                        result = Math.cos(current * Math.PI / 180);
+                        displayFunc = `cos(${current}°)`;
+                        break;
+                    case 'tan':
+                        result = Math.tan(current * Math.PI / 180);
+                        displayFunc = `tan(${current}°)`;
+                        break;
+                    case 'log':
+                        if (current <= 0) {
+                            alert('Logaritma hanya untuk angka positif!');
+                            return;
+                        }
+                        result = Math.log10(current);
+                        displayFunc = `log(${current})`;
+                        break;
+                    case 'ln':
+                        if (current <= 0) {
+                            alert('Logaritma natural hanya untuk angka positif!');
+                            return;
+                        }
+                        result = Math.log(current);
+                        displayFunc = `ln(${current})`;
+                        break;
+                    case 'sqrt':
+                        if (current < 0) {
+                            alert('Akar kuadrat hanya untuk angka non-negatif!');
+                            return;
+                        }
+                        result = Math.sqrt(current);
+                        displayFunc = `√(${current})`;
+                        break;
+                    case 'power':
+                        result = Math.pow(current, 2);
+                        displayFunc = `(${current})²`;
+                        break;
+                    case 'factorial':
+                        if (current < 0 || !Number.isInteger(current)) {
+                            alert('Faktorial hanya untuk bilangan bulat non-negatif!');
+                            return;
+                        }
+                        result = this.factorial(current);
+                        displayFunc = `(${current})!`;
+                        break;
+                    case 'reciprocal':
+                        if (current === 0) {
+                            alert('Tidak bisa menghitung kebalikan dari nol!');
+                            return;
+                        }
+                        result = 1 / current;
+                        displayFunc = `1/(${current})`;
+                        break;
+                    case 'percent':
+                        result = current / 100;
+                        displayFunc = `(${current})%`;
+                        break;
+                    case 'negate':
+                        result = -current;
+                        displayFunc = `-(${current})`;
+                        break;
+                    case 'pi':
+                        result = Math.PI;
+                        displayFunc = 'π';
+                        break;
+                    case 'e':
+                        result = Math.E;
+                        displayFunc = 'e';
+                        break;
+                    default:
+                        return;
+                }
+                
+                this.addToHistory(`${displayFunc} = ${result}`);
+                this.currentOperand = result.toString();
+                this.waitingForNewOperand = true;
+                this.updateDisplay();
+            }
+
+            factorial(n) {
+                if (n === 0 || n === 1) return 1;
+                let result = 1;
+                for (let i = 2; i <= n; i++) {
+                    result *= i;
+                }
+                return result;
+            }
+
+            // Fungsi memori
+            memoryClear() {
+                this.memory = 0;
+            }
+
+            memoryRecall() {
+                this.currentOperand = this.memory.toString();
+                this.updateDisplay();
+            }
+
+            memoryAdd() {
+                this.memory += parseFloat(this.currentOperand) || 0;
+            }
+
+            memorySubtract() {
+                this.memory -= parseFloat(this.currentOperand) || 0;
+            }
+
+            memoryStore() {
+                this.memory = parseFloat(this.currentOperand) || 0;
+            }
+
+            setupEventListeners() {
+                // Tombol angka
+                document.querySelectorAll('[data-number]').forEach(button => {
+                    button.addEventListener('click', () => {
+                        this.appendNumber(button.getAttribute('data-number'));
+                    });
+                });
+
+                // Tombol operasi
+                document.querySelectorAll('[data-action]').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const action = button.getAttribute('data-action');
+                        
+                        switch (action) {
+                            case 'clear':
+                                this.clear();
+                                break;
+                            case 'clear-entry':
+                                this.clearEntry();
+                                break;
+                            case 'backspace':
+                                this.delete();
+                                break;
+                            case 'equals':
+                                this.compute();
+                                break;
+                            case 'add':
+                            case 'subtract':
+                            case 'multiply':
+                            case 'divide':
+                            case 'power-y':
+                                this.chooseOperation(action);
+                                break;
+                            case 'decimal':
+                                if (this.waitingForNewOperand) {
+                                    this.currentOperand = '0.';
+                                    this.waitingForNewOperand = false;
+                                } else if (!this.currentOperand.includes('.')) {
+                                    this.currentOperand += '.';
+                                }
+                                this.updateDisplay();
+                                break;
+                            // Fungsi memori
+                            case 'mc':
+                                this.memoryClear();
+                                break;
+                            case 'mr':
+                                this.memoryRecall();
+                                break;
+                            case 'm-plus':
+                                this.memoryAdd();
+                                break;
+                            case 'm-minus':
+                                this.memorySubtract();
+                                break;
+                            case 'ms':
+                                this.memoryStore();
+                                break;
+                            // Fungsi kalkulator ilmiah
+                            default:
+                                this.calculateFunction(action);
+                                break;
+                        }
+                    });
+                });
+
+                // Dukungan keyboard
+                document.addEventListener('keydown', (event) => {
+                    if (event.key >= '0' && event.key <= '9') {
+                        this.appendNumber(event.key);
+                    } else if (event.key === '.') {
+                        if (this.waitingForNewOperand) {
+                            this.currentOperand = '0.';
+                            this.waitingForNewOperand = false;
+                        } else if (!this.currentOperand.includes('.')) {
+                            this.currentOperand += '.';
+                        }
+                        this.updateDisplay();
+                    } else if (event.key === '+' || event.key === '-') {
+                        this.chooseOperation(event.key === '+' ? 'add' : 'subtract');
+                    } else if (event.key === '*' || event.key === 'x') {
+                        this.chooseOperation('multiply');
+                    } else if (event.key === '/') {
+                        this.chooseOperation('divide');
+                    } else if (event.key === 'Enter' || event.key === '=') {
+                        this.compute();
+                    } else if (event.key === 'Escape') {
+                        this.clear();
+                    } else if (event.key === 'Backspace') {
+                        this.delete();
+                    } else if (event.key === '%') {
+                        this.calculateFunction('percent');
+                    }
+                });
+            }
+        }
+
+        // Inisialisasi kalkulator saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            new Calculator();
+        });
+    </script>
+</body>
+  </html>
